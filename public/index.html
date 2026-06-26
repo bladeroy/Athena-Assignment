@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183f38">
+  <title>VillageCare Patient Triage</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+  <section id="loginView" class="login-shell">
+    <div class="login-art">
+      <div class="brand-mark">F</div>
+      <p class="eyebrow">VILLAGE HEALTH TRIAGE</p>
+      <h1>Care reaches further.<br>Even when the signal doesn’t.</h1>
+      <p>Record patient symptoms and vital signs offline, sync safely, and help doctors identify urgent cases quickly.</p>
+      <div class="signal-card"><span class="pulse"></span> Offline patient visits ready</div>
+    </div>
+    <form id="loginForm" class="login-card">
+      <div class="mobile-brand"><span class="brand-mark small">V</span> VillageCare</div>
+      <p class="eyebrow">WELCOME BACK</p>
+      <h2>Sign in to your program</h2>
+      <label>Email<input id="email" type="email" value="admin@example.com" required></label>
+      <label>Password<input id="password" type="password" value="password123" required></label>
+      <button class="button primary wide" type="submit">Sign in <span>→</span></button>
+      <p class="demo-note">Demo credentials are pre-filled.</p>
+    </form>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">V</span><span>VillageCare</span></div>
+      <nav>
+        <button class="nav-item active" data-view="dashboard"><span>⌂</span> Overview</button>
+        <button class="nav-item" data-view="cases"><span>▤</span> Patients</button>
+        <button class="nav-item" data-view="field"><span>＋</span> Record visit <b id="queueBadge">0</b></button>
+      </nav>
+      <div class="sidebar-foot">
+        <div id="connectionState" class="connection online"><span></span> Online</div>
+        <button id="logoutButton" class="nav-item"><span>↪</span> Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button id="menuButton" class="icon-button menu">☰</button>
+        <div><p id="programName">Village Health Triage</p><small id="today"></small></div>
+        <div class="top-actions">
+          <button id="syncButton" class="button soft">↻ Sync <span id="syncCount"></span></button>
+          <div class="avatar" id="avatar">MC</div>
+        </div>
+      </header>
+      <div id="content" class="content"></div>
+    </main>
+  </div>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="icon-button modal-close" data-close-modal>×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

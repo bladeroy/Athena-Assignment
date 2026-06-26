@@ -36,7 +36,7 @@ export async function requireAuth(req, res, next) {
     const payload = jwt.verify(token, jwtSecret);
     const result = await query(
       `
-        SELECT id, email, first_name, last_name, role, is_active
+        SELECT id, email, first_name, last_name, role, is_active, program_id
         FROM users
         WHERE id = $1
       `,

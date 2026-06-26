@@ -58,12 +58,18 @@ if (process.exitCode) {
 }
 
 const schema = await fs.readFile(new URL('../database_setup.sql', import.meta.url), 'utf8');
+const migration = await fs.readFile(new URL('../migrations/002_full_prototype.sql', import.meta.url), 'utf8');
 const targetClient = new Client({ connectionString: databaseUrl });
 
 try {
   await targetClient.connect();
-  await targetClient.query(schema);
-  console.log('Applied database_setup.sql.');
+  const tableCheck = await targetClient.query(`SELECT to_regclass('public.users') AS users_table`);
+  if (!tableCheck.rows[0].users_table) {
+    await targetClient.query(schema);
+    console.log('Applied database_setup.sql.');
+  }
+  await targetClient.query(migration);
+  console.log('Applied prototype migration.');
 } catch (error) {
   console.error(error.message);
   process.exitCode = 1;
