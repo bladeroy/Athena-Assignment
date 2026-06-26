@@ -13,6 +13,10 @@ export function errorHandler(error, req, res, next) {
     return next(error);
   }
 
+  if (error.status) {
+    return res.status(error.status).json({ error: error.message });
+  }
+
   if (error.code === '23503') {
     return res.status(400).json({ error: 'Referenced record does not exist' });
   }

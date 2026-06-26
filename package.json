@@ -8,6 +8,7 @@
     "create-user": "node scripts/create-user.js",
     "seed-demo": "node scripts/seed-demo.js",
     "setup-db": "node scripts/setup-db.js",
+    "test": "node --test",
     "dev": "node --watch src/server.js",
     "start": "node src/server.js"
   },

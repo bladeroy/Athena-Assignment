@@ -1,0 +1,9 @@
+{
+  "name": "VillageCare Patient Triage",
+  "short_name": "VillageCare",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f5f3ec",
+  "theme_color": "#183f38",
+  "icons": []
+}
